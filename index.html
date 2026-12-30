@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080a0f">
+  <meta name="description" content="Vehicle recovery, roadside assistance and vehicle transportation in Cambridge and surrounding Cambridgeshire.">
+  <title>EasyRide Recovery | Vehicle Recovery in Cambridge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --black: #08090c;
+      --navy: #111827;
+      --navy-2: #151f32;
+      --blue: #1976e8;
+      --blue-bright: #2587ff;
+      --white: #f7f8fb;
+      --muted: #a6afbf;
+      --line: rgba(255,255,255,.10);
+      --max: 1210px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body { margin: 0; background: var(--black); color: var(--white); font-family: Inter, Arial, sans-serif; line-height: 1.65; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    .container { width: min(var(--max), calc(100% - 42px)); margin: 0 auto; }
+    .site-header { height: 82px; position: sticky; top: 0; z-index: 20; background: rgba(7,8,11,.96); border-bottom: 1px solid var(--line); backdrop-filter: blur(12px); }
+    .nav { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-family: Oswald, sans-serif; font-weight: 700; font-size: 23px; letter-spacing: .7px; white-space: nowrap; }
+    .brand span { color: var(--blue-bright); }
+    .nav-links { display: flex; gap: clamp(18px, 3vw, 42px); align-items: center; }
+    .nav-links a { color: #c4c9d2; font-size: 13px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; transition: color .2s; }
+    .nav-links a:hover { color: var(--blue-bright); }
+    .nav-actions { display: flex; align-items: center; gap: 20px; }
+    .call-link { color: #cbd1dc; font-size: 14px; white-space: nowrap; }
+    .call-link b { margin-right: 7px; color: var(--blue-bright); }
+    .button { display: inline-flex; justify-content: center; align-items: center; gap: 9px; min-height: 49px; padding: 0 24px; background: var(--blue); color: white; border: 1px solid var(--blue); border-radius: 4px; font-size: 13px; font-weight: 800; letter-spacing: .045em; text-transform: uppercase; cursor: pointer; transition: background .2s, transform .2s, border-color .2s; }
+    .button:hover { background: var(--blue-bright); border-color: var(--blue-bright); transform: translateY(-1px); }
+    .button-outline { background: rgba(0,0,0,.2); border-color: rgba(255,255,255,.45); }
+    .button-outline:hover { background: rgba(25,118,232,.18); border-color: var(--blue-bright); }
+    .menu-toggle { display: none; border: 1px solid var(--line); color: white; background: transparent; width: 44px; height: 42px; border-radius: 4px; font-size: 22px; cursor: pointer; }
+
+    .hero { min-height: 555px; position: relative; display: flex; align-items: center; overflow: hidden; isolation: isolate; background: #0b101a; }
+    .hero::before { content: ""; position: absolute; inset: 0; z-index: -2; background:
+      linear-gradient(90deg, rgba(4,6,10,.96) 0%, rgba(4,6,10,.83) 42%, rgba(4,6,10,.36) 100%),
+      radial-gradient(ellipse at 75% 40%, rgba(31,105,191,.25), transparent 35%),
+      linear-gradient(135deg, #101a2a 0%, #080a0f 65%),
+      url('https://images.unsplash.com/photo-1714238080829-986d493e0e55?auto=format&fit=crop&w=2000&q=85') center / cover no-repeat; }
+    .hero::after { content: ""; position: absolute; z-index: -1; right: -7%; bottom: -36%; width: 73%; height: 90%; transform: perspective(430px) rotateX(58deg) rotateZ(-10deg); transform-origin: center; background:
+      repeating-linear-gradient(90deg, transparent 0 12%, rgba(255,255,255,.07) 12.2% 12.5%, transparent 12.7% 25%),
+      linear-gradient(180deg, rgba(35,45,61,.15), rgba(0,0,0,.95)); border: 1px solid rgba(255,255,255,.08); box-shadow: 0 -25px 70px rgba(15,95,190,.12); }
+    .hero-content { padding: 98px 0 110px; max-width: 760px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--blue-bright); font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .eyebrow-pill { border: 1px solid rgba(37,135,255,.45); background: rgba(10,32,60,.55); padding: 8px 13px; border-radius: 3px; }
+    h1, h2, h3 { font-family: Oswald, Impact, sans-serif; line-height: 1.08; margin: 0; text-transform: uppercase; }
+    h1 { font-size: clamp(48px, 6.1vw, 76px); letter-spacing: -.02em; margin: 22px 0 23px; }
+    .hero-copy { color: #c0c7d2; font-size: 17px; line-height: 1.8; max-width: 620px; margin: 0 0 34px; }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 15px; }
+    .trust-strip { background: #111a2b; border-top: 1px solid rgba(255,255,255,.04); border-bottom: 1px solid var(--line); }
+    .trust-items { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; flex-wrap: wrap; }
+    .trust-items span { font-size: 12px; letter-spacing: .04em; font-weight: 800; color: #e6eaf0; text-transform: uppercase; }
+    .trust-items span::before { content: "●"; color: var(--blue-bright); margin-right: 9px; font-size: 10px; }
+
+    section { padding: 88px 0; }
+    .section-intro { max-width: 650px; margin-bottom: 48px; }
+    .section-intro.center { text-align: center; margin-left: auto; margin-right: auto; }
+    .section-intro h2 { font-size: clamp(34px, 4vw, 46px); margin: 10px 0 17px; }
+    .section-intro p { color: var(--muted); margin: 0; }
+    .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); background: var(--navy); border: 1px solid rgba(255,255,255,.07); }
+    .service-card { min-height: 215px; padding: 38px 39px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .service-card:nth-child(2n) { border-right: 0; }
+    .service-card:nth-last-child(-n+2) { border-bottom: 0; }
+    .service-mark { width: 4px; height: 40px; background: var(--blue); margin-bottom: 24px; }
+    .service-card h3 { font-size: 19px; margin-bottom: 13px; }
+    .service-card p { color: var(--muted); font-size: 14px; margin: 0; }
+
+    .coverage { position: relative; overflow: hidden; background: #101a29; isolation: isolate; }
+    .coverage::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgba(5,9,15,.88), rgba(5,9,15,.52)), radial-gradient(ellipse at 80% 20%, rgba(33,117,211,.18), transparent 48%), url('https://images.unsplash.com/photo-1633980345805-ed583d8c2f71?auto=format&fit=crop&w=2000&q=85') center / cover no-repeat; }
+    .coverage-content { max-width: 850px; }
+    .coverage h2 { font-size: clamp(36px, 4.4vw, 52px); margin: 11px 0 18px; }
+    .coverage p { color: #c0c8d4; max-width: 770px; margin: 0 0 27px; }
+    .area-tags { display: flex; flex-wrap: wrap; gap: 12px; }
+    .area-tags span { border: 1px solid rgba(37,135,255,.48); border-radius: 3px; padding: 9px 14px; color: #e7edf6; font-size: 13px; font-weight: 700; background: rgba(5,12,23,.28); }
+    .area-tags span::before { content: "✓"; color: var(--blue-bright); margin-right: 8px; }
+
+    .reviews { background: var(--navy); }
+    .review-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .review-card { background: #090b10; border: 1px solid var(--line); padding: 29px; min-height: 235px; display: flex; flex-direction: column; }
+    .stars { color: var(--blue-bright); letter-spacing: 4px; font-size: 19px; margin-bottom: 17px; }
+    .review-card p { color: #c2c9d4; font-size: 14px; margin: 0 0 25px; }
+    .review-card strong { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); font-family: Oswald, sans-serif; font-size: 16px; text-transform: uppercase; }
+    .review-note { color: #8994a5; font-size: 12px; text-align: center; margin: 22px 0 0; }
+
+    .booking { background: var(--black); }
+    .booking-form { max-width: 780px; margin: 0 auto; padding: 38px 40px 40px; background: var(--navy); border: 1px solid rgba(255,255,255,.08); border-radius: 4px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .field { display: flex; flex-direction: column; gap: 8px; }
+    .field.full { grid-column: 1 / -1; }
+    label { color: #bdc6d4; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+    label em { color: var(--blue-bright); font-style: normal; }
+    input, select, textarea { width: 100%; padding: 14px 15px; background: #080a0e; color: #f5f7fa; border: 1px solid rgba(255,255,255,.11); border-radius: 3px; outline: none; font-size: 14px; }
+    input:focus, select:focus, textarea:focus { border-color: var(--blue-bright); box-shadow: 0 0 0 2px rgba(37,135,255,.12); }
+    input::placeholder, textarea::placeholder { color: #7e8999; }
+    textarea { resize: vertical; min-height: 108px; }
+    .form-note { border-left: 3px solid var(--blue); color: #9da8b9; padding-left: 13px; font-size: 12px; margin: 24px 0 20px; }
+    .submit-button { width: 100%; }
+    .form-help { color: #8994a5; font-size: 12px; text-align: center; margin: 13px 0 0; }
+
+    .urgent { background: var(--blue); text-align: center; padding: 51px 20px; }
+    .urgent h2 { font-size: clamp(30px, 3.5vw, 40px); margin-bottom: 14px; }
+    .urgent p { color: rgba(255,255,255,.88); margin: 0 0 24px; }
+    .urgent .button { background: #fff; border-color: #fff; color: var(--blue); }
+    .urgent .button:hover { background: #eaf3ff; }
+    footer { background: #111a2b; padding: 55px 0 24px; }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr .8fr 1fr; gap: 55px; }
+    .footer-about p { color: #a7b1c0; font-size: 14px; max-width: 390px; }
+    .footer-col h3 { color: #e8edf5; font-family: Inter, sans-serif; font-size: 11px; letter-spacing: .12em; margin: 0 0 19px; }
+    .footer-col a, .footer-col p { display: block; color: #a7b1c0; font-size: 13px; margin: 0 0 11px; }
+    .footer-col a:hover { color: var(--blue-bright); }
+    .footer-bottom { border-top: 1px solid var(--line); margin-top: 38px; padding-top: 20px; color: #788598; font-size: 11px; display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    .notice { background: rgba(25,118,232,.12); border: 1px solid rgba(25,118,232,.35); color: #c9ddf8; padding: 12px 14px; border-radius: 3px; margin-bottom: 20px; font-size: 12px; }
+
+    @media (max-width: 900px) {
+      .nav-links { gap: 15px; }
+      .nav-links a { font-size: 11px; }
+      .call-link { display: none; }
+      .review-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid { gap: 30px; }
+    }
+    @media (max-width: 680px) {
+      .container { width: min(100% - 32px, var(--max)); }
+      .site-header { height: 70px; }
+      .brand { font-size: 20px; }
+      .menu-toggle { display: block; }
+      .nav-actions .button { display: none; }
+      .nav-links { display: none; position: absolute; top: 70px; left: 0; right: 0; padding: 20px 22px 24px; background: #090b10; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 18px; }
+      .nav-links.open { display: flex; }
+      .nav-links a { font-size: 13px; }
+      .hero { min-height: 520px; }
+      .hero-content { padding: 78px 0 88px; }
+      .hero-copy { font-size: 15px; }
+      .trust-items { justify-content: flex-start; gap: 12px 20px; }
+      .trust-items span { font-size: 10px; }
+      section { padding: 68px 0; }
+      .section-intro { margin-bottom: 32px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .service-card, .service-card:nth-child(2n), .service-card:nth-last-child(-n+2) { border-right: 0; border-bottom: 1px solid var(--line); min-height: 0; padding: 29px 26px; }
+      .service-card:last-child { border-bottom: 0; }
+      .review-grid { grid-template-columns: 1fr; }
+      .review-card { min-height: 190px; }
+      .booking-form { padding: 25px 20px; }
+      .form-grid { grid-template-columns: 1fr; gap: 17px; }
+      .field.full { grid-column: auto; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px 22px; }
+      .footer-about { grid-column: 1 / -1; }
+    }
+  </style>
+</head>
+<body>
+  <!-- QUICK SETUP: replace the business name, phone number and email address in this file before publishing. -->
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="EasyRide Recovery home">EASYRIDE <span>RECOVERY</span></a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#home">Home</a><a href="#services">Services</a><a href="#coverage">Coverage</a><a href="#reviews">Reviews</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="call-link" href="tel:+447981119072"><b>☎</b> Call Us</a>
+        <a class="button" href="#booking">Book Now</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content">
+          <span class="eyebrow eyebrow-pill">⌖ &nbsp; COVERING CAMBRIDGE &amp; CAMBRIDGESHIRE</span>
+          <h1>FAST. RELIABLE.<br>VEHICLE RECOVERY.</h1>
+          <p class="hero-copy">Need a hand getting back on the road? Get in touch for friendly, professional vehicle recovery and transportation across Cambridge and the surrounding area.</p>
+          <div class="hero-buttons">
+            <a class="button" href="#booking">Get a quote <span>›</span></a>
+            <a class="button button-outline" href="tel:+447981119072">☎ &nbsp; Call us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust-strip">
+      <div class="container trust-items">
+        <span>Clear, competitive quotes</span><span>Friendly service</span><span>Flexible &amp; reliable</span><span>Careful vehicle handling</span><span>Local Cambridge coverage</span>
+      </div>
+    </div>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-intro">
+          <span class="eyebrow">OUR SERVICES</span>
+          <h2>WHAT WE DO</h2>
+          <p>From a roadside breakdown to moving a vehicle safely from A to B, tell us what you need and we'll discuss the right solution.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service-card"><div class="service-mark"></div><h3>Roadside Recovery</h3><p>Stranded at the roadside? Contact us with your location and vehicle details so we can discuss recovery options.</p></article>
+          <article class="service-card"><div class="service-mark"></div><h3>Vehicle Transportation</h3><p>Need a car or van moved? Ask us about local and longer-distance vehicle transportation.</p></article>
+          <article class="service-card"><div class="service-mark"></div><h3>Breakdown Assistance</h3><p>Having trouble with your vehicle? Tell us what's happened and we'll talk through the help available.</p></article>
+          <article class="service-card"><div class="service-mark"></div><h3>Accident Recovery</h3><p>Need a vehicle recovered following an incident? Get in touch to discuss safe collection and transport.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="coverage" id="coverage">
+      <div class="container">
+        <div class="coverage-content">
+          <span class="eyebrow">SERVICE AREA</span>
+          <h2>COVERING CAMBRIDGE &amp; BEYOND</h2>
+          <p>Based around Cambridge, we aim to help drivers across the city and nearby parts of Cambridgeshire. Send us your pickup and destination locations and we'll confirm whether we can help.</p>
+          <div class="area-tags"><span>Cambridge</span><span>Ely</span><span>Newmarket</span><span>Huntingdon</span><span>St Neots</span><span>Surrounding villages</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="reviews" id="reviews">
+      <div class="container">
+        <div class="section-intro center">
+          <span class="eyebrow">TESTIMONIALS</span>
+          <h2>WHAT OUR CUSTOMERS SAY</h2>
+          <p>Good service matters. Add genuine customer feedback here as your reviews come in.</p>
+        </div>
+        <div class="review-grid">
+          <article class="review-card"><div class="stars" aria-label="Review rating placeholder">★★★★★</div><p>“Add a real customer review here. A short comment about the service and experience works best.”</p><strong>Customer review</strong></article>
+          <article class="review-card"><div class="stars" aria-label="Review rating placeholder">★★★★★</div><p>“Replace this sample text with feedback from a customer who has agreed to share their experience.”</p><strong>Customer review</strong></article>
+          <article class="review-card"><div class="stars" aria-label="Review rating placeholder">★★★★★</div><p>“You can add a Google review or another genuine testimonial here once it is available.”</p><strong>Customer review</strong></article>
+        </div>
+        <p class="review-note">The cards above are placeholders, not published customer testimonials. Replace them with genuine reviews before launch.</p>
+      </div>
+    </section>
+
+    <section class="booking" id="booking">
+      <div class="container">
+        <div class="section-intro center">
+          <span class="eyebrow">GET IN TOUCH</span>
+          <h2>REQUEST A BOOKING</h2>
+          <p>Send us a few details about your vehicle and where it needs to go. We'll get back to you to discuss availability and a quote.</p>
+        </div>
+        <form class="booking-form" id="bookingForm">
+          <div class="notice"><strong>Before publishing:</strong> The phone number has been added. Booking enquiries will be prepared for your business email address.</div>
+          <div class="form-grid">
+            <div class="field"><label for="fullName">Full name <em>*</em></label><input id="fullName" name="fullName" placeholder="Your name" autocomplete="name" required></div>
+            <div class="field"><label for="phone">Phone number <em>*</em></label><input id="phone" name="phone" type="tel" placeholder="07xxx xxxxxx" autocomplete="tel" required></div>
+            <div class="field full"><label for="email">Email address</label><input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email"></div>
+            <div class="field full"><label for="service">Service required <em>*</em></label><select id="service" name="service" required><option value="">Choose a service</option><option>Roadside recovery</option><option>Vehicle transportation</option><option>Breakdown assistance</option><option>Accident recovery</option><option>Other / not sure</option></select></div>
+            <div class="field full"><label for="pickup">Pickup location <em>*</em></label><input id="pickup" name="pickup" placeholder="Road, town or postcode" required></div>
+            <div class="field full"><label for="dropoff">Drop-off location</label><input id="dropoff" name="dropoff" placeholder="Destination address or postcode"></div>
+            <div class="field full"><label for="when">Preferred date &amp; time</label><input id="when" name="when" placeholder="e.g. Today, as soon as possible / Friday afternoon"></div>
+            <div class="field full"><label for="details">Additional notes</label><textarea id="details" name="details" placeholder="Vehicle make/model, issue, condition or any other useful details..."></textarea></div>
+          </div>
+          <p class="form-note">Submitting this form opens an email draft on your device. It does not send your details automatically or store them on this website.</p>
+          <button class="button submit-button" type="submit">Send enquiry <span>›</span></button>
+          <p class="form-help" id="formHelp">Your enquiry will open in your email app for you to review and send.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="urgent">
+      <h2>NEED RECOVERY RIGHT NOW?</h2>
+      <p>Don't wait around. Call us to discuss your recovery needs and current availability.</p>
+      <a class="button" href="tel:+447981119072">☎ &nbsp; Call us now</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about"><a class="brand" href="#home">EASYRIDE <span>RECOVERY</span></a><p>Vehicle recovery and transportation around Cambridge and Cambridgeshire. Get in touch to discuss your vehicle and how we may be able to help.</p></div>
+        <div class="footer-col"><h3>QUICK LINKS</h3><a href="#home">Home</a><a href="#services">Services</a><a href="#coverage">Coverage</a><a href="#reviews">Reviews</a><a href="#booking">Book now</a></div>
+        <div class="footer-col"><h3>CONTACT US</h3><p>☎ &nbsp; PHONE</p><a href="tel:+447981119072">07981119072</a><p>✉ &nbsp; EMAIL</p><a href="mailto:easyriderecovery@gmail.com">easyriderecovery@gmail.com</a><p>⌖ &nbsp; COVERAGE</p><p>Cambridge &amp; Cambridgeshire</p></div>
+      </div>
+      <div class="footer-bottom"><span>© <span id="year"></span> EasyRide Recovery. All rights reserved.</span><span>Cambridge vehicle recovery</span></div>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.textContent = isOpen ? '×' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.textContent = '☰';
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    document.getElementById('bookingForm').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const recipient = 'easyriderecovery@gmail.com';
+      const data = new FormData(event.currentTarget);
+      const subject = encodeURIComponent('Vehicle recovery booking enquiry');
+      const body = encodeURIComponent(
+        `Name: ${data.get('fullName')}\nPhone: ${data.get('phone')}\nEmail: ${data.get('email') || 'Not provided'}\nService: ${data.get('service')}\nPickup: ${data.get('pickup')}\nDrop-off: ${data.get('dropoff') || 'Not provided'}\nPreferred date/time: ${data.get('when') || 'Not provided'}\nAdditional notes: ${data.get('details') || 'None'}`
+      );
+      window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
+</html>
